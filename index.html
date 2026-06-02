@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Your Name</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --card:#16161f;
+  --border:#ffffff0f;
+  --border2:#ffffff1a;
+  --accent:#7c6dfa;
+  --accent2:#a78bfa;
+  --accent3:#06d6a0;
+  --text:#f0eeff;
+  --muted:#8b8aa0;
+  --soft:#c4c2d8;
+  --radius:14px;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* NOISE TEXTURE */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* GLOW ORBS */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(100px);opacity:.18}
+.orb1{width:600px;height:600px;background:#7c6dfa;top:-200px;right:-100px}
+.orb2{width:400px;height:400px;background:#06d6a0;bottom:-100px;left:-100px}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:rgba(10,10,15,.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--font-head);font-weight:800;font-size:1.3rem;color:var(--accent2);letter-spacing:-.02em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 4rem 4rem;position:relative;z-index:1;
+}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:6rem;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{
+  display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent3);border:1px solid var(--accent3);border-radius:100px;
+  padding:.3rem .9rem;margin-bottom:1.5rem;
+}
+.hero-name{
+  font-family:var(--font-head);font-size:clamp(3rem,6vw,5.5rem);font-weight:800;
+  line-height:1;letter-spacing:-.04em;margin-bottom:1rem;
+}
+.hero-name span{
+  background:linear-gradient(135deg,var(--accent2),var(--accent3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:1.1rem;color:var(--soft);max-width:480px;margin-bottom:2rem;font-weight:300}
+.hero-info{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2.5rem}
+.hero-info-row{display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--muted)}
+.hero-info-row i{color:var(--accent);font-size:.9rem;width:18px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  padding:.8rem 2rem;border-radius:100px;font-family:var(--font-body);font-weight:500;font-size:.9rem;
+  background:var(--accent);color:#fff;border:none;cursor:pointer;text-decoration:none;
+  transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-outline{
+  padding:.8rem 2rem;border-radius:100px;font-family:var(--font-body);font-weight:500;font-size:.9rem;
+  background:transparent;color:var(--text);border:1px solid var(--border2);cursor:pointer;text-decoration:none;
+  transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* PHOTO */
+.hero-photo-wrap{position:relative;display:flex;justify-content:center}
+.photo-frame{
+  width:320px;height:380px;border-radius:30px 30px 120px 30px;
+  background:var(--card);border:1px solid var(--border2);
+  overflow:hidden;position:relative;
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5rem;
+}
+.photo-placeholder i{font-size:4rem;color:var(--accent2);opacity:.5}
+.photo-placeholder span{font-size:.8rem;color:var(--muted)}
+.photo-badge{
+  position:absolute;bottom:-20px;right:-20px;
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);
+  padding:.8rem 1.2rem;display:flex;flex-direction:column;gap:.1rem;
+  backdrop-filter:blur(10px);
+}
+.badge-num{font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:var(--accent2);line-height:1}
+.badge-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.photo-tag{
+  position:absolute;top:-20px;left:-10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:.75rem;font-weight:600;padding:.4rem .9rem;border-radius:100px;
+}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:6rem 4rem;max-width:1200px;margin:0 auto;width:100%}
+.section-label{
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent3);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;
+}
+.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--accent3)40%,transparent);max-width:80px}
+.section-title{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;letter-spacing:-.03em;margin-bottom:3rem;line-height:1.1}
+
+/* STACK PILLS */
+.stack-grid{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:3rem}
+.pill{
+  display:flex;align-items:center;gap:.5rem;padding:.5rem 1.1rem;
+  border-radius:100px;font-size:.825rem;font-weight:500;
+  border:1px solid var(--border2);background:var(--card);color:var(--soft);
+  transition:all .2s;
+}
+.pill:hover{border-color:var(--accent);color:var(--accent2);transform:translateY(-2px)}
+.pill i{font-size:.95rem}
+
+/* SKILLS GRID */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;transition:border-color .2s,transform .2s;
+}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.skill-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.skill-icon{
+  width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.skill-icon.hw{background:#7c6dfa22;color:#a78bfa}
+.skill-icon.net{background:#06d6a022;color:#06d6a0}
+.skill-icon.web{background:#f59e0b22;color:#fbbf24}
+.skill-icon.tech{background:#ec489922;color:#f472b6}
+.skill-title{font-family:var(--font-head);font-weight:700;font-size:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{
+  font-size:.75rem;padding:.25rem .65rem;border-radius:6px;
+  background:#ffffff08;color:var(--muted);border:1px solid var(--border);
+}
+
+/* WORKS GRID */
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.work-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;position:relative;overflow:hidden;cursor:pointer;
+  transition:border-color .25s,transform .25s;
+  text-decoration:none;color:inherit;display:block;
+}
+.work-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--accent)0%,transparent 60%);
+  opacity:0;transition:opacity .25s;
+}
+.work-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.work-card:hover::before{opacity:.05}
+.work-num{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--accent2);opacity:.25;line-height:1;margin-bottom:.75rem}
+.work-title{font-family:var(--font-head);font-weight:700;font-size:1rem;margin-bottom:.4rem;position:relative}
+.work-desc{font-size:.825rem;color:var(--muted);position:relative}
+.work-arrow{
+  position:absolute;top:1.2rem;right:1.2rem;
+  width:32px;height:32px;border-radius:50%;background:#ffffff08;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);
+  transition:all .2s;
+}
+.work-card:hover .work-arrow{background:var(--accent);color:#fff}
+
+/* CERTS */
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.cert-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:18px;
+  padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;
+  position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.cert-card:hover{transform:translateY(-4px)}
+.cert-card.cisco{border-left:3px solid #00bceb}
+.cert-card.cisco:hover{box-shadow:0 12px 40px #00bceb18}
+.cert-card.wadhwani{border-left:3px solid #f59e0b}
+.cert-card.wadhwani:hover{box-shadow:0 12px 40px #f59e0b18}
+.cert-card::after{content:'';position:absolute;top:0;right:0;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:.07}
+.cert-card.cisco::after{background:radial-gradient(circle,#00bceb,transparent 70%)}
+.cert-card.wadhwani::after{background:radial-gradient(circle,#f59e0b,transparent 70%)}
+.cert-header{display:flex;align-items:center;gap:.85rem}
+.cert-logo-box{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.cert-card.cisco .cert-logo-box{background:#00bceb18;color:#00bceb}
+.cert-card.wadhwani .cert-logo-box{background:#f59e0b18;color:#f59e0b}
+.cert-issuer-block{display:flex;flex-direction:column;gap:.15rem}
+.cert-issuer{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cert-card.cisco .cert-issuer{color:#00bceb}
+.cert-card.wadhwani .cert-issuer{color:#f59e0b}
+.cert-date{font-size:.75rem;color:var(--muted)}
+.cert-title{font-family:var(--font-head);font-weight:800;font-size:1.1rem;letter-spacing:-.02em;line-height:1.25}
+.cert-desc{font-size:.825rem;color:var(--soft);line-height:1.65}
+.cert-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.cert-tag{font-size:.72rem;padding:.25rem .65rem;border-radius:6px;background:#ffffff08;color:var(--muted);border:1px solid var(--border)}
+.cert-footer{display:flex;align-items:center;justify-content:space-between;padding-top:.75rem;border-top:1px solid var(--border);margin-top:auto}
+.cert-verified{display:flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;border:1px solid;border-radius:100px;padding:.3rem .8rem}
+.cert-card.cisco .cert-verified{color:#00bceb;border-color:#00bceb55}
+.cert-card.wadhwani .cert-verified{color:#f59e0b;border-color:#f59e0b55}
+.cert-instructor{font-size:.75rem;color:var(--muted)}
+
+/* CONTACT */
+#contact{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;max-width:1200px;margin:0 auto;padding:6rem 4rem}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.form-group input,.form-group textarea{
+  background:var(--card);border:1px solid var(--border2);border-radius:10px;
+  color:var(--text);font-family:var(--font-body);font-size:.9rem;padding:.8rem 1rem;
+  outline:none;transition:border-color .2s;resize:none;
+}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{height:120px}
+.social-links{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.social-link{
+  display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  text-decoration:none;color:var(--text);transition:all .2s;
+}
+.social-link:hover{border-color:var(--accent2);transform:translateX(4px)}
+.social-link i{font-size:1.1rem;color:var(--accent2);width:20px}
+.social-label{font-size:.9rem;font-weight:500}
+.social-val{font-size:.8rem;color:var(--muted);margin-left:auto}
+
+footer{
+  text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;
+  border-top:1px solid var(--border);position:relative;z-index:1;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease both}
+.fade-up:nth-child(1){animation-delay:.1s}
+.fade-up:nth-child(2){animation-delay:.2s}
+.fade-up:nth-child(3){animation-delay:.3s}
+.fade-up:nth-child(4){animation-delay:.4s}
+
+@media(max-width:900px){
+  nav{padding:1rem 2rem}
+  #hero{padding:7rem 2rem 4rem}
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-photo-wrap{order:-1}
+  section{padding:4rem 2rem}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .contact-inner{grid-template-columns:1fr;gap:3rem;padding:4rem 2rem}
+  .skills-grid{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .works-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<nav>
+  <div class="nav-logo">Princess </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag fade-up"><i class="fa-solid fa-circle" style="font-size:.5rem;color:var(--accent3)"></i> &nbsp;Open to opportunities</div>
+      <h1 class="hero-name fade-up">
+       <br><span>Princess D B. Pamonag</span>
+      </h1>
+      <p class="hero-sub fade-up">IT Student  · Hardware & Networking</p>
+      <div class="hero-info fade-up" id="about">
+        <div class="hero-info-row"><i class="fa-solid fa-graduation-cap"></i> Bachelor of Science in Information Technology</div>
+        <div class="hero-info-row"><i class="fa-solid fa-school"></i> Davao del Norte State College</div>
+        <div class="hero-info-row"><i class="fa-solid fa-location-dot"></i> Braulio E. Dujali, Davao del Norte, Philippines</div>
+      </div>
+      <div class="hero-btns fade-up">
+        <a href="#works" class="btn-primary"><i class="fa-solid fa-folder-open"></i> View My Works</a>
+        <a href="#contact" class="btn-outline"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="">
+        <div class="">  <!--   <div class="photo-frame"><div class="photo-placeholder">-->
+          <i class="fa-solid fa-user"></i>
+          <img src="photo/profile.png" alt="Your Photo">
+        </div>
+      </div>
+      <div class="photo-badge">
+        <span class="badge-num">6+</span>
+        <span class="badge-lbl">Projects Done</span>
+      </div>
+      <div class="photo-tag">✦ Available</div>
+    </div>
+  </div>
+</div>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="section-label"><span>Technologies</span></div>
+  <h2 class="section-title">Available Stack</h2>
+  <div class="stack-grid">
+    <div class="pill"><i class="fa-brands fa-html5" style="color:#e34f26"></i> HTML5</div>
+    <div class="pill"><i class="fa-brands fa-css3-alt" style="color:#264de4"></i> CSS3</div>
+    <div class="pill"><i class="fa-solid fa-database" style="color:#336791"></i> MySQL</div>
+    <div class="pill"><i class="fa-brands fa-bootstrap" style="color:#7952b3"></i> Bootstrap</div>
+
+    <div class="pill"><i class="fa-solid fa-code" style="color:#a78bfa"></i> VS Code</div>
+    <div class="pill"><i class="fa-solid fa-network-wired" style="color:#f472b6"></i> Cisco Packet Tracer</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="padding-top:0">
+  <div class="section-label"><span>Expertise</span></div>
+  <h2 class="section-title">Core Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-icon hw"><i class="fa-solid fa-microchip"></i></div>
+        <span class="skill-title">Hardware</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">PC Assembly</span>
+        <span class="skill-tag">Troubleshooting</span>
+        <span class="skill-tag">Component Diagnosis</span>
+        <span class="skill-tag">System Maintenance</span>
+        <span class="skill-tag">BIOS Configuration</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-icon net"><i class="fa-solid fa-network-wired"></i></div>
+        <span class="skill-title">Networking</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">TCP/IP</span>
+        <span class="skill-tag">LAN Setup</span>
+        <span class="skill-tag">Network Topology</span>
+        <span class="skill-tag">Cisco IOS</span>
+        <span class="skill-tag">IP Subnetting</span>
+        <span class="skill-tag">VLAN</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-icon web"><i class="fa-solid fa-globe"></i></div>
+        <span class="skill-title">Web Development</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Responsive Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-head">
+        <div class="skill-icon tech"><i class="fa-solid fa-terminal"></i></div>
+        <span class="skill-title">Technical</span>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">OS Installation</span>
+        <span class="skill-tag">Tech Support</span>
+        <span class="skill-tag">Documentation</span>
+        <span class="skill-tag">Problem Solving</span>
+       
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-label"><span>Portfolio</span></div>
+  <h2 class="section-title">My Works</h2>
+  <div class="works-grid">
+
+ <a href="https://bullepin-als-lms.web.app/" class="work-card">
+      <div class="work-num">01</div>
+      <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+      <img src="photo/bullepin.png" alt="Project Thumbnail" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:1rem">
+      <div class="work-title">Bullepin</div>
+      <div class="work-desc">
+        BullePin is an AI-powered adversarial learning system designed to improve critical thinking and understanding.
+      </div>
+    </a>
+
+    <a href="#" class="work-card">
+      <div class="work-num">02</div>
+      <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+      <img src="photo/Sto.png" alt="Project Thumbnail" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:1rem">
+      <div class="work-title">Sto. Tomas Health Center</div>
+      <div class="work-desc">
+        A web-based platform for managing patient records, appointments, and health information at Sto. Tomas Health Center.
+      </div>
+    </a>
+
+    <a href="#" class="work-card">
+      <div class="work-num">03</div>
+      <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+      <img src="photo/lib.png" alt="Project Thumbnail" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:1rem">
+      <div class="work-title">Library System</div>
+      <div class="work-desc">A full-stack library management system with book cataloging, borrowing, and user management features.</div>
+    </a>
+    <a href="#" class="work-card">
+      <div class="work-num">04</div>
+      <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+      <img src="photo/ai.png" alt="Project Thumbnail" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:1rem">
+      <div class="work-title">Top 10 Most Used AI</div>
+      <div class="work-desc">An informative web page showcasing the top 10 most widely used Artificial Intelligence tools and platforms.</div>
+    </a>
+    <a href="#" class="work-card">
+      <div class="work-num">05</div>
+      <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+      <img src="photo/potter.png" alt="Project Thumbnail" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:1rem">
+      <div class="work-title">Harry Potter System</div>
+      <div class="work-desc">A themed web project inspired by the Harry Potter universe — characters, spells, and magical lore.</div>
+    </a>
+    <a href="#" class="work-card">
+      <div class="work-num">06</div>
+      <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+      <img src="photo/flower.png" alt="Project Thumbnail" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:1rem">
+      <div class="work-title">Flower Shop</div>
+      <div class="work-desc">A specialized software system designed for florists — inventory, order routing, and perishable stock management.</div>
+    </a>
+    <a href="#" class="work-card">
+      <div class="work-num">07</div>
+      <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+      <img src="photo/cafe.png" alt="Project Thumbnail" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:1rem">
+      <div class="work-title">Lover Cafe</div>
+      <div class="work-desc">A comprehensive informational web platform for a cafe business — digital menu boards, detailed pricing sheets, and bulk ingredient cost calculators.</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label"><span>Credentials</span></div>
+  <h2 class="section-title">Certifications</h2>
+  <div class="certs-grid">
+
+    <div class="cert-card cisco">
+      <div class="cert-header">
+        <div class="cert-logo-box"><i class="fa-solid fa-table-cells-large"></i></div>
+        <div class="cert-issuer-block">
+          <span class="cert-issuer">Cisco Networking Academy</span>
+          <span class="cert-date">Completed May 29, 2025</span>
+        </div>
+      </div>
+      <div class="cert-title">CCNA: Introduction to Networks</div>
+      <div class="cert-desc">Awarded by Davao Del Norte State College through the Cisco Networking Academy program. Covers essential networking concepts including network protocols, IP addressing, routing, switching, and basic network configuration.</div>
+      <div class="cert-tags">
+        <span class="cert-tag">TCP/IP</span>
+        <span class="cert-tag">Routing &amp; Switching</span>
+        <span class="cert-tag">Network Protocols</span>
+        <span class="cert-tag">Cisco IOS</span>
+      </div>
+      <div class="cert-footer">
+        <span class="cert-verified"><i class="fa-solid fa-check"></i> Verified Certificate</span>
+        <span class="cert-instructor">Instructor: Rosebud Padios</span>
+      </div>
+    </div>
+
+    <div class="cert-card wadhwani">
+      <div class="cert-header">
+        <div class="cert-logo-box"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="cert-issuer-block">
+          <span class="cert-issuer">Wadhwani Foundation</span>
+          <span class="cert-date">Completed April 30, 2026</span>
+        </div>
+      </div>
+      <div class="cert-title">Ignite Philippines</div>
+      <div class="cert-desc">Certificate of Content Completion awarded for fulfilling all coursework and assessments in the Ignite Philippines program. Gained key entrepreneurial skills in ideation, business modeling, and financial planning across 42 hours of training.</div>
+      <div class="cert-tags">
+        <span class="cert-tag">Entrepreneurship</span>
+        <span class="cert-tag">Business Modeling</span>
+        <span class="cert-tag">Financial Planning</span>
+        <span class="cert-tag">42 Hours</span>
+      </div>
+      <div class="cert-footer">
+        <span class="cert-verified"><i class="fa-solid fa-check"></i> Verified Certificate</span>
+        <span class="cert-instructor">Instructor: Jovito Bolacoy Jr.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label"><span>Contact</span></div>
+      <h2 class="section-title" style="margin-bottom:1rem">Let's get in touch</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;max-width:360px">Have a project in mind, a question, or just want to say hello? I'd love to hear from you.</p>
+      <div class="social-links">
+        <a href="mailto:your@email.com" class="social-link">
+          <i class="fa-solid fa-envelope"></i>
+          <span class="social-label">Email</span>
+          <span class="social-val">princessdbalmorespamonag@email.com</span>
+        </a>
+        <a href="https://github.com/yourusername" class="social-link">
+          <i class="fa-brands fa-github"></i>
+          <span class="social-label">GitHub</span>
+          <span class="social-val">github.com/pamzcessd</span>
+        </a>
+        <a href="https://facebook.com/princess.pamonag.7" class="social-link">
+          <i class="fa-brands fa-facebook"></i>
+          <span class="social-label">Facebook</span>
+          <span class="social-val">facebook.com/princess.pamonag.7</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="What's this about?">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me more..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="alert('Message sent! (Connect this to a backend or Formspree)')">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Crafted with <span style="color:#ec4899">♥</span> by <strong style="color:var(--accent2)">Princess D B. Pamoang</strong> &nbsp;·&nbsp; © 2026</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.animation='fadeUp .6s ease both';
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.skill-card,.work-card,.cert-card,.pill').forEach(el=>{
+  el.style.opacity='0';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
